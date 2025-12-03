@@ -13,6 +13,7 @@ func printUsage() {
         Usage: fluidaudio <command> [options]
 
         Commands:
+            live-note               Real-time transcription with speaker diarization & LLM notes
             process                 Process a single audio file for diarization
             diarization-benchmark   Run diarization benchmark
             vad-benchmark           Run VAD-specific benchmark
@@ -28,6 +29,10 @@ func printUsage() {
         Run 'fluidaudio <command> --help' for command-specific options.
 
         Examples:
+            fluidaudio live-note                           # Live microphone with notes
+
+            fluidaudio live-note --input audio.wav         # Process file with notes
+
             fluidaudio process audio.wav --output results.json
 
             fluidaudio diarization-benchmark --single-file ES2004a
@@ -117,6 +122,8 @@ Task {
     }
 
     switch command {
+    case "live-note":
+        await LiveNoteCommand.run(arguments: Array(arguments.dropFirst(2)))
     case "vad-benchmark":
         await VadBenchmark.runVadBenchmark(arguments: Array(arguments.dropFirst(2)))
     case "vad-analyze":
